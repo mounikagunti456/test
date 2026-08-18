@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+
+# The assignment brief itself is the prompt, not the deliverable, and it is the
+# hiring company's material — not ours to republish.
+Assignment A — Computer-Use Automation System.pdf
+
+# setuptools build metadata
+*.egg-info/

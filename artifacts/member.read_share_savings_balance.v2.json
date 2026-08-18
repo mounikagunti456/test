@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.1.0",
+  "capability_id": "member.read_share_savings_balance",
+  "version": 2,
+  "name": "Read member Share Savings balance",
+  "description": "Signs on to the Meridian CU Member Services Console with the supplied operator credentials, searches Member Inquiry for a member number, opens the member detail screen, and returns the Share Savings account number and current balance plus member name and status.",
+  "goal": "Sign on to the member services console using the supplied operator credentials (parameters operator_id and credential), look up member 10001, and read their current Share Savings balance.",
+  "target": {
+    "surface_type": "web",
+    "app_id": "meridian-msc",
+    "entry_url": "http://127.0.0.1:8420/login"
+  },
+  "params": [
+    {
+      "name": "operator_id",
+      "type": "string",
+      "required": true,
+      "description": "Operator ID field",
+      "example": "svc.agent",
+      "sensitive": false
+    },
+    {
+      "name": "credential",
+      "type": "string",
+      "required": true,
+      "description": "Password field",
+      "sensitive": true
+    },
+    {
+      "name": "member_id",
+      "type": "string",
+      "required": true,
+      "description": "Member search field",
+      "example": "10001",
+      "sensitive": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "share_savings_balance",
+      "type": "money",
+      "description": "Current balance of the member's Share Savings account",
+      "required": true
+    },
+    {
+      "name": "share_savings_account",
+      "type": "string",
+      "description": "Account number of the Share Savings account",
+      "required": true
+    },
+    {
+      "name": "member_name",
+      "type": "string",
+      "description": "Member name on the detail screen",
+      "required": true
+    },
+    {
+      "name": "member_status",
+      "type": "string",
+      "description": "Member account status (e.g. Active/Dormant)",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01_fill",
+      "action": "fill",
+      "description": "Operator ID field",
+      "target": {
+        "description": "Operator ID field",
+        "frame": {
+          "is_main": true
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "Operator ID",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "textbox",
+            "name": "Operator ID",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "textbox",
+            "name": "Operator ID",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(1) > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (textbox named 'Operator ID'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "operator_id"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s02_fill",
+      "action": "fill",
+      "description": "Password field",
+      "target": {
+        "description": "Password field",
+        "frame": {
+          "is_main": true
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "password",
+          "name": "Password",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "password",
+            "name": "Password",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "password",
+            "name": "Password",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(2) > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (password named 'Password'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "credential"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s03_click",
+      "action": "click",
+      "description": "Submit sign-on",
+      "target": {
+        "description": "Submit sign-on",
+        "frame": {
+          "is_main": true
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "Sign On",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "dom_order",
+            "role": "button",
+            "name": "Sign On",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(3) > td > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (button named 'Sign On'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s04_click",
+      "action": "click",
+      "description": "Open Member Inquiry function",
+      "target": {
+        "description": "Open Member Inquiry function",
+        "frame": {
+          "name": "navmenu",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "link",
+          "name": "Member Inquiry",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "link_text",
+            "text": "Member Inquiry",
+            "nth": 0,
+            "exact": false,
+            "note": "anchor text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "link",
+            "name": "Member Inquiry",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "table > tbody > tr:nth-of-type(1) > td > font > a",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (link named 'Member Inquiry'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s05_fill",
+      "action": "fill",
+      "description": "Member search field",
+      "target": {
+        "description": "Member search field",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "Member No. / Surname",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "textbox",
+            "name": "Member No. / Surname",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "textbox",
+            "name": "Member No. / Surname",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (textbox named 'Member No. / Surname'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "member_id"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s06_click",
+      "action": "click",
+      "description": "Run member search",
+      "target": {
+        "description": "Run member search",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "Search",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "dom_order",
+            "role": "button",
+            "name": "Search",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr > td:nth-of-type(3) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (button named 'Search'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s07_click",
+      "action": "click",
+      "description": "Open member row 10001 (Whitfield, Dana)",
+      "target": {
+        "description": "Open member row 10001 (Whitfield, Dana)",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "link",
+          "name": "Open",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "link",
+            "name": "Cedar Park",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "link_text",
+            "text": "Open",
+            "nth": 0,
+            "exact": false,
+            "note": "anchor text"
+          },
+          {
+            "strategy": "row_anchor",
+            "role": "link",
+            "name": "Open",
+            "anchor": "10001",
+            "nth": 0,
+            "exact": false,
+            "note": "control within the row containing the anchor text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "link",
+            "name": "Open",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "table:nth-of-type(2) > tbody > tr:nth-of-type(2) > td:nth-of-type(5) > font > a",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (link named 'Open'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "checkpoint": {
+        "description": "final state for member.read_share_savings_balance",
+        "all_of": [
+          {
+            "kind": "text_present",
+            "text": "Member Detail",
+            "description": "expects 'Member Detail' on the final screen"
+          },
+          {
+            "kind": "text_present",
+            "text": "Share Savings",
+            "description": "expects 'Share Savings' on the final screen"
+          }
+        ],
+        "timeout_ms": 10000
+      },
+      "outcome_rules": [],
+      "extract": [
+        {
+          "output": "share_savings_balance",
+          "method": "row_cell",
+          "row_anchor": "Share Savings",
+          "cell_index": 2,
+          "transform": "money"
+        },
+        {
+          "output": "share_savings_account",
+          "method": "row_cell",
+          "row_anchor": "Share Savings",
+          "cell_index": 0,
+          "transform": "strip"
+        },
+        {
+          "output": "member_name",
+          "method": "row_cell",
+          "row_anchor": "Name",
+          "cell_index": 1,
+          "transform": "strip"
+        },
+        {
+          "output": "member_status",
+          "method": "row_cell",
+          "row_anchor": "Status",
+          "cell_index": 1,
+          "transform": "strip"
+        }
+      ],
+      "timeout_ms": 15000,
+      "optional": false
+    }
+  ],
+  "global_outcome_rules": [
+    {
+      "code": "MEMBER_NOT_FOUND",
+      "classify": "business",
+      "when": {
+        "kind": "text_present",
+        "text": "MSC-204: No member records match that search.",
+        "description": "No member record matches the searched member number; the console returns MSC-204: No member records match that search."
+      },
+      "message": "No member record matches the searched member number; the console returns MSC-204: No member records match that search.",
+      "capture": {},
+      "recovery": "escalate",
+      "recovery_steps": [],
+      "max_recovery_attempts": 2,
+      "source": "merged",
+      "verified": true
+    },
+    {
+      "code": "SIGNON_FAILED",
+      "classify": "hard_failure",
+      "when": {
+        "kind": "text_present",
+        "text": "Invalid operator ID or password",
+        "description": "Operator sign-on rejected; check operator_id/credential."
+      },
+      "message": "Operator sign-on rejected; check operator_id/credential.",
+      "capture": {},
+      "recovery_steps": [],
+      "max_recovery_attempts": 2,
+      "source": "model",
+      "verified": false
+    },
+    {
+      "code": "SESSION_TIMEOUT",
+      "classify": "recoverable",
+      "when": {
+        "kind": "text_present",
+        "text": "Session expired",
+        "description": "Console session expired; sign on again and repeat the inquiry."
+      },
+      "message": "Console session expired; sign on again and repeat the inquiry.",
+      "capture": {},
+      "recovery": "retry_step",
+      "recovery_steps": [],
+      "max_recovery_attempts": 2,
+      "source": "model",
+      "verified": false
+    },
+    {
+      "code": "HOST_UNAVAILABLE",
+      "classify": "recoverable",
+      "when": {
+        "kind": "text_present",
+        "text": "MSC-503",
+        "description": "member services host not responding"
+      },
+      "message": "The member services host returned 503.",
+      "capture": {},
+      "recovery": "reload",
+      "recovery_steps": [],
+      "max_recovery_attempts": 3,
+      "source": "baseline",
+      "verified": true
+    },
+    {
+      "code": "ACCESS_DENIED",
+      "classify": "business",
+      "when": {
+        "kind": "text_present",
+        "text": "SEC-311",
+        "description": "operator entitlement denial"
+      },
+      "message": "The operator profile is not entitled to service this member.",
+      "capture": {},
+      "recovery_steps": [],
+      "max_recovery_attempts": 2,
+      "source": "baseline",
+      "verified": true
+    }
+  ],
+  "success_checkpoint": {
+    "description": "final state for member.read_share_savings_balance",
+    "all_of": [
+      {
+        "kind": "text_present",
+        "text": "Member Detail",
+        "description": "expects 'Member Detail' on the final screen"
+      },
+      {
+        "kind": "text_present",
+        "text": "Share Savings",
+        "description": "expects 'Share Savings' on the final screen"
+      }
+    ],
+    "timeout_ms": 10000
+  },
+  "max_runtime_ms": 120000,
+  "provenance": {
+    "discovered_by": "claude-opus-5",
+    "run_id": "discovery-20260815T173813-e8308d",
+    "discovered_at": "2026-08-15T12:08:49.442214Z",
+    "steps_taken": 7,
+    "evidence_dir": "evidence/discovery-20260815T173813-e8308d",
+    "notes": "Signed on as svc.agent, searched member 10001 (1 record found), opened Whitfield, Dana's detail screen and read Share Savings account 10001-01 with balance $13566.46. | outcome-learning run discovery-20260815T173907-c13fdd added: MEMBER_NOT_FOUND(business)"
+  },
+  "approval": {
+    "state": "draft",
+    "replays_observed": 6,
+    "replays_succeeded": 3
+  },
+  "variants": []
+}

@@ -1,0 +1,47 @@
+<HTML><BODY BGCOLOR="#FFFFFF">
+<TABLE WIDTH="100%" BGCOLOR="#000080" CELLPADDING="4"><TR><TD>
+<FONT COLOR="#FFFFFF" FACE="Arial" SIZE="2"><B>Member Inquiry</B></FONT></TD></TR></TABLE>
+<BR>
+{% if error %}
+<TABLE WIDTH="94%" BGCOLOR="#ffe0e0" BORDER="1" CELLPADDING="6"><TR><TD>
+<FONT FACE="Arial" SIZE="2" COLOR="#a00000"><B>{{ error }}</B></FONT>
+</TD></TR></TABLE><BR>
+{% endif %}
+<FORM METHOD="POST" ACTION="/mbr/find">
+<TABLE BORDER="0" CELLPADDING="4">
+<TR>
+ <TD><FONT FACE="Arial" SIZE="2">{{ B.search_label }}</FONT></TD>
+ <TD><INPUT TYPE="TEXT" NAME="q" SIZE="26" VALUE="{{ q }}"></TD>
+ <TD><INPUT TYPE="SUBMIT" VALUE="{{ B.search_button }}"></TD>
+</TR>
+</TABLE>
+</FORM>
+{% if searched and not error %}
+ {% if results %}
+ <FONT FACE="Arial" SIZE="2"><B>{{ results|length }} record(s) found</B></FONT><BR><BR>
+ <TABLE BORDER="1" CELLPADDING="5" CELLSPACING="0" WIDTH="94%">
+ <TR BGCOLOR="#c0c0c0">
+   <TD><FONT FACE="Arial" SIZE="2"><B>Member No.</B></FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2"><B>Name</B></FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2"><B>Status</B></FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2"><B>Branch</B></FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2"><B>Action</B></FONT></TD>
+ </TR>
+ {% for r in results %}
+ <TR BGCOLOR="{{ '#f4f4f4' if loop.index0 % 2 else '#ffffff' }}">
+   <TD><FONT FACE="Arial" SIZE="2">{{ r.member_id }}</FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2">{{ r.name }}</FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2">{{ r.status }}</FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2">{{ r.branch }}</FONT></TD>
+   <TD><FONT FACE="Arial" SIZE="2">
+     <A HREF="/mbr/view?m={{ r.member_id }}">{{ B.open_link }}</A></FONT></TD>
+ </TR>
+ {% endfor %}
+ </TABLE>
+ {% else %}
+ <TABLE WIDTH="94%" BGCOLOR="#fff8d0" BORDER="1" CELLPADDING="6"><TR><TD>
+ <FONT FACE="Arial" SIZE="2"><B>MSC-204:</B> No member records match that search.</FONT>
+ </TD></TR></TABLE>
+ {% endif %}
+{% endif %}
+</BODY></HTML>

@@ -1,0 +1,41 @@
+<HTML><BODY BGCOLOR="#FFFFFF">
+<TABLE WIDTH="100%" BGCOLOR="#000080" CELLPADDING="4"><TR><TD>
+<FONT COLOR="#FFFFFF" FACE="Arial" SIZE="2"><B>Member Detail</B></FONT></TD></TR></TABLE>
+<BR>
+<TABLE BORDER="0" CELLPADDING="3" WIDTH="94%">
+ <TR><TD WIDTH="140"><FONT FACE="Arial" SIZE="2">Member No.</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2"><B>{{ m.member_id }}</B></FONT></TD></TR>
+ <TR><TD><FONT FACE="Arial" SIZE="2">Name</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2"><B>{{ m.name }}</B></FONT></TD></TR>
+ <TR><TD><FONT FACE="Arial" SIZE="2">Status</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2">{{ m.status }}</FONT></TD></TR>
+ <TR><TD><FONT FACE="Arial" SIZE="2">Home Branch</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2">{{ m.branch }}</FONT></TD></TR>
+</TABLE>
+<BR>
+<FONT FACE="Arial" SIZE="2"><B>Accounts</B></FONT><BR><BR>
+<TABLE BORDER="1" CELLPADDING="5" CELLSPACING="0" WIDTH="94%">
+<TR BGCOLOR="#c0c0c0">
+  <TD><FONT FACE="Arial" SIZE="2"><B>Account</B></FONT></TD>
+  <TD><FONT FACE="Arial" SIZE="2"><B>Type</B></FONT></TD>
+  <TD ALIGN="RIGHT"><FONT FACE="Arial" SIZE="2"><B>Current Balance</B></FONT></TD>
+  <TD><FONT FACE="Arial" SIZE="2"><B>Status</B></FONT></TD>
+</TR>
+{% for a in m.accounts %}
+<TR BGCOLOR="{{ '#f4f4f4' if loop.index0 % 2 else '#ffffff' }}">
+  <TD><FONT FACE="Arial" SIZE="2">{{ a.number }}</FONT></TD>
+  <TD><FONT FACE="Arial" SIZE="2">{{ a.kind }}</FONT></TD>
+  <TD ALIGN="RIGHT"><FONT FACE="Arial" SIZE="2">${{ '%.2f'|format(a.balance) }}</FONT></TD>
+  <TD><FONT FACE="Arial" SIZE="2">{{ a.status }}</FONT></TD>
+</TR>
+{% endfor %}
+</TABLE>
+<BR>
+<TABLE BORDER="0" CELLPADDING="3"><TR>
+<TD><FONT FACE="Arial" SIZE="2">
+  <A HREF="/mbr/subacct/new?m={{ m.member_id }}">Open Sub-Account</A></FONT></TD>
+<TD WIDTH="20"></TD>
+<TD><FONT FACE="Arial" SIZE="2"><A HREF="/mbr/find">Back to Inquiry</A></FONT></TD>
+</TR></TABLE>
+<BR><FONT FACE="Arial" SIZE="1" COLOR="#909090">screen token {{ token }}</FONT>
+</BODY></HTML>

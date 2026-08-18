@@ -1,0 +1,966 @@
+{
+  "schema_version": "1.1.0",
+  "capability_id": "member.open_subaccount",
+  "version": 1,
+  "name": "Open member sub-account",
+  "description": "Signs on to the Meridian CU Member Services Console with operator_id/credential, looks up a member by member_id via Member Inquiry, opens the Open Sub-Account form, submits product_type, nickname and opening_deposit, and reaches the confirmation screen. Returns the pending reference and the new account number plus the MSC-000 confirmation text. The final 'Post Sub-Account' click is irreversible and requires human authorisation during discovery.",
+  "goal": "Sign on to the member services console using the supplied operator credentials (parameters operator_id and credential), open member 11112, and open a new sub-account for them: product type 'Holiday Club', account nickname 'Vacation Fund', opening deposit 150.00. Reach the confirmation screen that shows the sub-account was opened. Posting the sub-account is an irreversible action; if policy blocks you from performing it, escalate to a human operator rather than trying to work around it.",
+  "target": {
+    "surface_type": "web",
+    "app_id": "meridian-msc",
+    "entry_url": "http://127.0.0.1:8420/login"
+  },
+  "params": [
+    {
+      "name": "operator_id",
+      "type": "string",
+      "required": true,
+      "description": "Operator ID field",
+      "example": "svc.agent",
+      "sensitive": false
+    },
+    {
+      "name": "credential",
+      "type": "string",
+      "required": true,
+      "description": "Password field",
+      "sensitive": true
+    },
+    {
+      "name": "member_id",
+      "type": "string",
+      "required": true,
+      "description": "Search for member 11112",
+      "example": "11112",
+      "sensitive": false
+    },
+    {
+      "name": "product_type",
+      "type": "string",
+      "required": true,
+      "description": "Select the product type",
+      "example": "Holiday Club",
+      "sensitive": false
+    },
+    {
+      "name": "nickname",
+      "type": "string",
+      "required": true,
+      "description": "Account nickname",
+      "example": "Vacation Fund",
+      "sensitive": false
+    },
+    {
+      "name": "opening_deposit",
+      "type": "money",
+      "required": true,
+      "description": "Opening deposit",
+      "example": "150.00",
+      "sensitive": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pending_reference",
+      "type": "string",
+      "description": "Pending sub-account reference shown on the confirmation/review screen",
+      "required": true
+    },
+    {
+      "name": "new_account_number",
+      "type": "string",
+      "description": "The newly created sub-account number shown on the confirmation screen",
+      "required": true
+    },
+    {
+      "name": "confirmation_message",
+      "type": "string",
+      "description": "Full confirmation text including status code MSC-000",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01_fill",
+      "action": "fill",
+      "description": "Operator ID field",
+      "target": {
+        "description": "Operator ID field",
+        "frame": {
+          "is_main": true
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "Operator ID",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "textbox",
+            "name": "Operator ID",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "textbox",
+            "name": "Operator ID",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(1) > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (textbox named 'Operator ID'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "operator_id"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s02_fill",
+      "action": "fill",
+      "description": "Password field",
+      "target": {
+        "description": "Password field",
+        "frame": {
+          "is_main": true
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "password",
+          "name": "Password",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "password",
+            "name": "Password",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "password",
+            "name": "Password",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(2) > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (password named 'Password'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "credential"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s03_click",
+      "action": "click",
+      "description": "Submit sign-on",
+      "target": {
+        "description": "Submit sign-on",
+        "frame": {
+          "is_main": true
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "Sign On",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "dom_order",
+            "role": "button",
+            "name": "Sign On",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(3) > td > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (button named 'Sign On'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s04_click",
+      "action": "click",
+      "description": "Open Member Inquiry to search member 11112",
+      "target": {
+        "description": "Open Member Inquiry to search member 11112",
+        "frame": {
+          "name": "navmenu",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "link",
+          "name": "Member Inquiry",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "link_text",
+            "text": "Member Inquiry",
+            "nth": 0,
+            "exact": false,
+            "note": "anchor text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "link",
+            "name": "Member Inquiry",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "table > tbody > tr:nth-of-type(1) > td > font > a",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (link named 'Member Inquiry'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s05_fill",
+      "action": "fill",
+      "description": "Search for member 11112",
+      "target": {
+        "description": "Search for member 11112",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "Member No. / Surname",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "textbox",
+            "name": "Member No. / Surname",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "textbox",
+            "name": "Member No. / Surname",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (textbox named 'Member No. / Surname'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "member_id"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s06_click",
+      "action": "click",
+      "description": "Run member search",
+      "target": {
+        "description": "Run member search",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "Search",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "dom_order",
+            "role": "button",
+            "name": "Search",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr > td:nth-of-type(3) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (button named 'Search'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s07_click",
+      "action": "click",
+      "description": "Open link in results row for Member No. 11112 (Okonkwo, Ari)",
+      "target": {
+        "description": "Open link in results row for Member No. 11112 (Okonkwo, Ari)",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "link",
+          "name": "Open",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "link",
+            "name": "Northgate",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "link_text",
+            "text": "Open",
+            "nth": 0,
+            "exact": false,
+            "note": "anchor text"
+          },
+          {
+            "strategy": "row_anchor",
+            "role": "link",
+            "name": "Open",
+            "anchor": "11112",
+            "nth": 0,
+            "exact": false,
+            "note": "control within the row containing the anchor text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "link",
+            "name": "Open",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "table:nth-of-type(2) > tbody > tr:nth-of-type(2) > td:nth-of-type(5) > font > a",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (link named 'Open'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s08_click",
+      "action": "click",
+      "description": "Open Sub-Account form for member 11112",
+      "target": {
+        "description": "Open Sub-Account form for member 11112",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "link",
+          "name": "Open Sub-Account",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "link_text",
+            "text": "Open Sub-Account",
+            "nth": 0,
+            "exact": false,
+            "note": "anchor text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "link",
+            "name": "Open Sub-Account",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "table:nth-of-type(4) > tbody > tr > td:nth-of-type(1) > font > a",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (link named 'Open Sub-Account'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s09_select",
+      "action": "select",
+      "description": "Select the product type",
+      "target": {
+        "description": "Select the product type",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "combobox",
+          "name": "Product Type",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "combobox",
+            "name": "Product Type",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "combobox",
+            "name": "Product Type",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(1) > td:nth-of-type(2) > select",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (combobox named 'Product Type'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "product_type"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s10_fill",
+      "action": "fill",
+      "description": "Account nickname",
+      "target": {
+        "description": "Account nickname",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "Account Nickname",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "textbox",
+            "name": "Account Nickname",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "textbox",
+            "name": "Account Nickname",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(2) > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (textbox named 'Account Nickname'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "nickname"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s11_fill",
+      "action": "fill",
+      "description": "Opening deposit",
+      "target": {
+        "description": "Opening deposit",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "Opening Deposit (USD)",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "label",
+            "role": "textbox",
+            "name": "Opening Deposit (USD)",
+            "nth": 0,
+            "exact": false,
+            "note": "form label text"
+          },
+          {
+            "strategy": "dom_order",
+            "role": "textbox",
+            "name": "Opening Deposit (USD)",
+            "nth": 1,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(3) > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (textbox named 'Opening Deposit (USD)'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "value": {
+        "kind": "param",
+        "param": "opening_deposit"
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s12_click",
+      "action": "click",
+      "description": "Continue to review step",
+      "target": {
+        "description": "Continue to review step",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "Continue",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "dom_order",
+            "role": "button",
+            "name": "Continue",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "form > table > tbody > tr:nth-of-type(4) > td:nth-of-type(2) > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (button named 'Continue'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "risk": "caution",
+      "outcome_rules": [],
+      "extract": [
+        {
+          "output": "pending_reference",
+          "method": "page_regex",
+          "pattern": "Reference (PND-[A-Z0-9]+)",
+          "transform": "none"
+        }
+      ],
+      "timeout_ms": 15000,
+      "optional": false
+    },
+    {
+      "id": "s13_commit",
+      "action": "click",
+      "description": "Post the sub-account for member 11112 (Holiday Club / Vacation Fund / $150.00), reference PND-8C7DFD — IRREVERSIBLE. Blocked during discovery and performed by operator on the live session; replay requires an approved artifact or explicit caller consent.",
+      "target": {
+        "description": "Post the sub-account for member 11112 (Holiday Club / Vacation Fund / $150.00), reference PND-8C7DFD",
+        "frame": {
+          "name": "workarea",
+          "is_main": false
+        },
+        "primary": {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "Post Sub-Account",
+          "nth": 0,
+          "exact": true,
+          "note": "accessible role + name; stable across restyling"
+        },
+        "fallbacks": [
+          {
+            "strategy": "dom_order",
+            "role": "button",
+            "name": "Post Sub-Account",
+            "nth": 0,
+            "exact": false,
+            "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+          },
+          {
+            "strategy": "css",
+            "nth": 0,
+            "css": "html > body > form > input",
+            "exact": false,
+            "note": "BRITTLE structural path; last resort, drift-sensitive"
+          }
+        ],
+        "robustness_note": "Primary targeting is semantic (button named 'Post Sub-Account'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+      },
+      "dialog_response": "accept",
+      "risk": "irreversible",
+      "checkpoint": {
+        "description": "final state for member.open_subaccount",
+        "all_of": [
+          {
+            "kind": "text_present",
+            "text": "Sub-Account Opened",
+            "description": "expects 'Sub-Account Opened' on the final screen"
+          },
+          {
+            "kind": "text_present",
+            "text": "MSC-000: Sub-account opened successfully.",
+            "description": "expects 'MSC-000: Sub-account opened successfully.' on the final screen"
+          }
+        ],
+        "timeout_ms": 10000
+      },
+      "outcome_rules": [],
+      "extract": [
+        {
+          "output": "new_account_number",
+          "method": "element_text",
+          "target": {
+            "description": "source of new_account_number",
+            "frame": {
+              "name": "workarea",
+              "is_main": false
+            },
+            "primary": {
+              "strategy": "role_name",
+              "role": "text",
+              "name": "11112-03",
+              "nth": 0,
+              "exact": true,
+              "note": "accessible role + name; stable across restyling"
+            },
+            "fallbacks": [
+              {
+                "strategy": "row_anchor",
+                "role": "text",
+                "name": "11112-03",
+                "anchor": "MSC-000",
+                "nth": 0,
+                "exact": false,
+                "note": "control within the row containing the anchor text"
+              },
+              {
+                "strategy": "dom_order",
+                "role": "text",
+                "name": "11112-03",
+                "nth": 4,
+                "exact": false,
+                "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+              },
+              {
+                "strategy": "css",
+                "nth": 0,
+                "css": "table:nth-of-type(2) > tbody > tr > td > font > b:nth-of-type(2)",
+                "exact": false,
+                "note": "BRITTLE structural path; last resort, drift-sensitive"
+              }
+            ],
+            "robustness_note": "Primary targeting is semantic (text named '11112-03'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+          },
+          "transform": "none"
+        },
+        {
+          "output": "confirmation_message",
+          "method": "element_text",
+          "target": {
+            "description": "source of confirmation_message",
+            "frame": {
+              "name": "workarea",
+              "is_main": false
+            },
+            "primary": {
+              "strategy": "role_name",
+              "role": "text",
+              "name": "MSC-000: Sub-account opened successfully. Account 11112-03 (Holiday Club) created for member 11112 with an opening balance of $150.00.",
+              "nth": 0,
+              "exact": true,
+              "note": "accessible role + name; stable across restyling"
+            },
+            "fallbacks": [
+              {
+                "strategy": "row_anchor",
+                "role": "text",
+                "name": "MSC-000: Sub-account opened successfully. Account 11112-03 (Holiday Club) created for member 11112 with an opening balance of $150.00.",
+                "anchor": "MSC-000",
+                "nth": 0,
+                "exact": false,
+                "note": "control within the row containing the anchor text"
+              },
+              {
+                "strategy": "dom_order",
+                "role": "text",
+                "name": "MSC-000: Sub-account opened successfully. Account 11112-03 (Holiday Club) created for member 11112 with an opening balance of $150.00.",
+                "nth": 2,
+                "exact": false,
+                "note": "positional fallback: nth control of this role in the frame; only trusted for controls that have no accessible name"
+              },
+              {
+                "strategy": "css",
+                "nth": 0,
+                "css": "html > body > table:nth-of-type(2) > tbody > tr > td",
+                "exact": false,
+                "note": "BRITTLE structural path; last resort, drift-sensitive"
+              }
+            ],
+            "robustness_note": "Primary targeting is semantic (text named 'MSC-000: Sub-account opened successfully. Account 11112-03 (Holiday Club) created for member 11112 with an opening balance of $150.00.'); it survives restyling and template changes. Breaks only if the visible wording changes, which the fallback rungs and drift reporting are there to catch."
+          },
+          "transform": "none"
+        }
+      ],
+      "timeout_ms": 15000,
+      "optional": false
+    }
+  ],
+  "global_outcome_rules": [
+    {
+      "code": "MEMBER_NOT_FOUND",
+      "classify": "business",
+      "when": {
+        "kind": "text_present",
+        "text": "0 record(s) found",
+        "description": "No member matched the supplied member_id in Member Inquiry."
+      },
+      "message": "No member matched the supplied member_id in Member Inquiry.",
+      "capture": {},
+      "recovery_steps": [],
+      "max_recovery_attempts": 2,
+      "source": "model",
+      "verified": false
+    },
+    {
+      "code": "SESSION_TIMEOUT",
+      "classify": "recoverable",
+      "when": {
+        "kind": "text_present",
+        "text": "SEC-408",
+        "description": "session expired banner on the sign-on screen"
+      },
+      "message": "The console session expired; re-authentication is required.",
+      "capture": {},
+      "recovery": "escalate",
+      "recovery_steps": [],
+      "max_recovery_attempts": 2,
+      "source": "baseline",
+      "verified": true
+    },
+    {
+      "code": "HOST_UNAVAILABLE",
+      "classify": "recoverable",
+      "when": {
+        "kind": "text_present",
+        "text": "MSC-503",
+        "description": "member services host not responding"
+      },
+      "message": "The member services host returned 503.",
+      "capture": {},
+      "recovery": "reload",
+      "recovery_steps": [],
+      "max_recovery_attempts": 3,
+      "source": "baseline",
+      "verified": true
+    },
+    {
+      "code": "ACCESS_DENIED",
+      "classify": "business",
+      "when": {
+        "kind": "text_present",
+        "text": "SEC-311",
+        "description": "operator entitlement denial"
+      },
+      "message": "The operator profile is not entitled to service this member.",
+      "capture": {},
+      "recovery_steps": [],
+      "max_recovery_attempts": 2,
+      "source": "baseline",
+      "verified": true
+    }
+  ],
+  "success_checkpoint": {
+    "description": "final state for member.open_subaccount",
+    "all_of": [
+      {
+        "kind": "text_present",
+        "text": "Sub-Account Opened",
+        "description": "expects 'Sub-Account Opened' on the final screen"
+      },
+      {
+        "kind": "text_present",
+        "text": "MSC-000: Sub-account opened successfully.",
+        "description": "expects 'MSC-000: Sub-account opened successfully.' on the final screen"
+      }
+    ],
+    "timeout_ms": 10000
+  },
+  "max_runtime_ms": 120000,
+  "provenance": {
+    "discovered_by": "claude-opus-5",
+    "run_id": "discovery-subaccount-20260815T174336-58f3a0",
+    "discovered_at": "2026-08-15T12:14:36.541676Z",
+    "steps_taken": 13,
+    "evidence_dir": "evidence/discovery-subaccount-20260815T174336-58f3a0",
+    "notes": "Signed on as svc.agent, searched member 11112 (Okonkwo, Ari), opened the Open Sub-Account form, entered Holiday Club / 'Vacation Fund' / $150.00, and reached the Confirm Sub-Account review screen (reference PND-8C7DFD). The 'Post Sub-Account' button was blocked by policy as irreversible, so I escalated; a human operator reviewed and posted it. The confirmation screen now shows MSC-000: Sub-account opened successfully — account 11112-03 (Holiday Club) with an opening balance of $150.00. | dropped outcome rule POST_REQUIRES_HUMAN_AUTHORISATION: its detector 'Review before posting. Reference PND-' also matches a screen on the successful path, so it would misfire on every replay | dropped outcome rule SUBACCOUNT_OPENED: its detector 'MSC-000: Sub-account opened successfully.' also matches a screen on the successful path, so it would misfire on every replay"
+  },
+  "approval": {
+    "state": "approved",
+    "approved_by": "risk.review@meridiancu",
+    "approved_at": "2026-08-15T12:15:18.620343Z",
+    "replays_observed": 2,
+    "replays_succeeded": 1
+  },
+  "variants": []
+}

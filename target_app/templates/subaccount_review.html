@@ -1,0 +1,28 @@
+<HTML><HEAD><SCRIPT LANGUAGE="JavaScript">
+function confirmOpen(f) {
+  return confirm("Open this sub-account now? This action posts to the core and cannot be undone from this screen.");
+}
+</SCRIPT></HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<TABLE WIDTH="100%" BGCOLOR="#000080" CELLPADDING="4"><TR><TD>
+<FONT COLOR="#FFFFFF" FACE="Arial" SIZE="2"><B>Confirm Sub-Account</B></FONT></TD></TR></TABLE>
+<BR>
+<TABLE WIDTH="94%" BGCOLOR="#fff8d0" BORDER="1" CELLPADDING="6"><TR><TD>
+<FONT FACE="Arial" SIZE="2"><B>Review before posting.</B> Reference {{ ref }}</FONT>
+</TD></TR></TABLE><BR>
+<TABLE BORDER="0" CELLPADDING="4">
+ <TR><TD WIDTH="170"><FONT FACE="Arial" SIZE="2">Member</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2"><B>{{ m.member_id }} &#183; {{ m.name }}</B></FONT></TD></TR>
+ <TR><TD><FONT FACE="Arial" SIZE="2">Product Type</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2"><B>{{ p.prod }}</B></FONT></TD></TR>
+ <TR><TD><FONT FACE="Arial" SIZE="2">Nickname</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2"><B>{{ p.nick }}</B></FONT></TD></TR>
+ <TR><TD><FONT FACE="Arial" SIZE="2">Opening Deposit</FONT></TD>
+     <TD><FONT FACE="Arial" SIZE="2"><B>${{ '%.2f'|format(p.dep) }}</B></FONT></TD></TR>
+</TABLE>
+<BR>
+<FORM METHOD="POST" ACTION="/mbr/subacct/commit" ONSUBMIT="return confirmOpen(this);">
+<INPUT TYPE="SUBMIT" VALUE="Post Sub-Account">
+</FORM>
+<FONT FACE="Arial" SIZE="2"><A HREF="/mbr/subacct/new?m={{ m.member_id }}">Change details</A></FONT>
+</BODY></HTML>

@@ -1,0 +1,35 @@
+<HTML>
+<HEAD><TITLE>Meridian CU - Member Services Sign-On</TITLE></HEAD>
+<BODY BGCOLOR="#d9d9d9" LINK="#000080">
+<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0">
+ <TR><TD BGCOLOR="#000080" HEIGHT="34">
+   <FONT COLOR="#FFFFFF" FACE="Arial" SIZE="3">&nbsp;&nbsp;<B>{{ B.brand }}</B>
+   &nbsp;&#183;&nbsp; Member Services Console (MSC v4.2)</FONT></TD></TR>
+</TABLE>
+<BR><BR>
+<TABLE ALIGN="CENTER" WIDTH="430" BORDER="1" CELLPADDING="8" CELLSPACING="0" BGCOLOR="#f0f0f0">
+<TR><TD BGCOLOR="#c0c0c0"><FONT FACE="Arial" SIZE="2"><B>Operator Sign-On</B></FONT></TD></TR>
+<TR><TD>
+{% if timed_out %}
+<TABLE WIDTH="100%" BGCOLOR="#ffe0e0" BORDER="0" CELLPADDING="6"><TR><TD>
+<FONT FACE="Arial" SIZE="2" COLOR="#a00000">
+<B>SEC-408:</B> Your session expired due to inactivity. Sign on again to continue.
+</FONT></TD></TR></TABLE><BR>
+{% endif %}
+{% if error %}
+<TABLE WIDTH="100%" BGCOLOR="#ffe0e0" BORDER="0" CELLPADDING="6"><TR><TD>
+<FONT FACE="Arial" SIZE="2" COLOR="#a00000">{{ error }}</FONT></TD></TR></TABLE><BR>
+{% endif %}
+<FORM METHOD="POST" ACTION="/login">
+<TABLE BORDER="0" CELLPADDING="4">
+ <TR><TD><FONT FACE="Arial" SIZE="2">Operator ID</FONT></TD>
+     <TD><INPUT TYPE="TEXT" NAME="usr" SIZE="24"></TD></TR>
+ <TR><TD><FONT FACE="Arial" SIZE="2">Password</FONT></TD>
+     <TD><INPUT TYPE="PASSWORD" NAME="pwd" SIZE="24"></TD></TR>
+ <TR><TD COLSPAN="2" ALIGN="RIGHT"><INPUT TYPE="SUBMIT" VALUE="Sign On"></TD></TR>
+</TABLE>
+</FORM>
+<FONT FACE="Arial" SIZE="1" COLOR="#606060">
+Demo credentials: svc.agent / demo-pass &nbsp;|&nbsp; Synthetic data only.</FONT>
+</TD></TR></TABLE>
+</BODY></HTML>

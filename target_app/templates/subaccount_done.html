@@ -1,0 +1,12 @@
+<HTML><BODY BGCOLOR="#FFFFFF">
+<TABLE WIDTH="100%" BGCOLOR="#000080" CELLPADDING="4"><TR><TD>
+<FONT COLOR="#FFFFFF" FACE="Arial" SIZE="2"><B>Sub-Account Opened</B></FONT></TD></TR></TABLE>
+<BR>
+<TABLE WIDTH="94%" BGCOLOR="#e0ffe0" BORDER="1" CELLPADDING="8"><TR><TD>
+<FONT FACE="Arial" SIZE="2"><B>MSC-000: Sub-account opened successfully.</B><BR>
+Account <B>{{ a.number }}</B> ({{ a.kind }}) created for member {{ m.member_id }}
+with an opening balance of ${{ '%.2f'|format(a.balance) }}.</FONT>
+</TD></TR></TABLE>
+<BR><FONT FACE="Arial" SIZE="2">
+<A HREF="/mbr/view?m={{ m.member_id }}">Return to Member Detail</A></FONT>
+</BODY></HTML>

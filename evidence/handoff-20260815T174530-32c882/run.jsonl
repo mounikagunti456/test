@@ -1,0 +1,40 @@
+{"t": 0.0, "ts": "2026-08-15T12:15:30Z", "event": "run_started", "kind": "handoff", "run_id": "handoff-20260815T174530-32c882"}
+{"t": 1.94, "ts": "2026-08-15T12:15:32Z", "event": "replay_started", "capability_id": "member.read_share_savings_balance", "version": 2, "variant": null, "params": ["member_id", "operator_id", "credential"], "approval": "draft"}
+{"t": 2.227, "ts": "2026-08-15T12:15:32Z", "event": "step", "step_id": "s01_fill", "action": "fill", "status": "ok", "detail": "filled Operator ID field", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 127, "recoveries": []}
+{"t": 2.335, "ts": "2026-08-15T12:15:32Z", "event": "step", "step_id": "s02_fill", "action": "fill", "status": "ok", "detail": "filled Password field", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 107, "recoveries": []}
+{"t": 2.467, "ts": "2026-08-15T12:15:32Z", "event": "step", "step_id": "s03_click", "action": "click", "status": "ok", "detail": "clicked [e3] button \"Sign On\"", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 131, "recoveries": []}
+{"t": 2.635, "ts": "2026-08-15T12:15:33Z", "event": "step", "step_id": "s04_click", "action": "click", "status": "ok", "detail": "clicked [e1] link \"Member Inquiry\"", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 166, "recoveries": []}
+{"t": 2.694, "ts": "2026-08-15T12:15:33Z", "event": "step", "step_id": "s05_fill", "action": "fill", "status": "ok", "detail": "filled Member search field", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 58, "recoveries": []}
+{"t": 2.789, "ts": "2026-08-15T12:15:33Z", "event": "outcome_matched", "step_id": "s06_click", "code": "SESSION_TIMEOUT", "classify": "recoverable", "attempt": 1}
+{"t": 2.79, "ts": "2026-08-15T12:15:33Z", "event": "recovery_attempt", "step_id": "s06_click", "code": "SESSION_TIMEOUT", "action": "retry_step", "attempt": 1}
+{"t": 2.89, "ts": "2026-08-15T12:15:33Z", "event": "outcome_matched", "step_id": "s06_click", "code": "SESSION_TIMEOUT", "classify": "recoverable", "attempt": 2}
+{"t": 2.891, "ts": "2026-08-15T12:15:33Z", "event": "recovery_attempt", "step_id": "s06_click", "code": "SESSION_TIMEOUT", "action": "retry_step", "attempt": 2}
+{"t": 2.972, "ts": "2026-08-15T12:15:33Z", "event": "outcome_matched", "step_id": "s06_click", "code": "SESSION_TIMEOUT", "classify": "recoverable", "attempt": 3}
+{"t": 3.007, "ts": "2026-08-15T12:15:33Z", "event": "screenshot", "label": "s06_click_recovery_exhausted", "path": "handoff-20260815T174530-32c882/004_s06_click_recovery_exhausted.png"}
+{"t": 3.007, "ts": "2026-08-15T12:15:33Z", "event": "intervention_raised", "intervention_id": "iv-ef6f7745", "reason": "Console session expired; sign on again and repeat the inquiry.", "blocked_on": "step s06_click (Run member search)", "step_id": "s06_click", "url": "http://127.0.0.1:8420/console", "screenshot": "handoff-20260815T174530-32c882/003_state.png"}
+{"t": 3.21, "ts": "2026-08-15T12:15:33Z", "event": "intervention_claimed", "intervention_id": "iv-ef6f7745", "operator": "j.okafor"}
+{"t": 3.476, "ts": "2026-08-15T12:15:33Z", "event": "operator_action", "intervention_id": "iv-ef6f7745", "kind": "snapshot", "detail": "snapshot", "ok": true, "result": ""}
+{"t": 3.674, "ts": "2026-08-15T12:15:34Z", "event": "operator_action", "intervention_id": "iv-ef6f7745", "kind": "fill", "detail": "fill e10 = 'svc.agent'", "ok": true, "result": "filled [e10] textbox \"Operator ID\""}
+{"t": 3.743, "ts": "2026-08-15T12:15:34Z", "event": "operator_action", "intervention_id": "iv-ef6f7745", "kind": "fill", "detail": "fill e11 = '\u00absecret\u00bb'", "ok": true, "result": "filled [e11] password \"Password\""}
+{"t": 3.858, "ts": "2026-08-15T12:15:34Z", "event": "operator_action", "intervention_id": "iv-ef6f7745", "kind": "click", "detail": "click e12", "ok": true, "result": "clicked [e12] button \"Sign On\""}
+{"t": 3.979, "ts": "2026-08-15T12:15:34Z", "event": "operator_action", "intervention_id": "iv-ef6f7745", "kind": "click", "detail": "click e1", "ok": true, "result": "clicked [e1] link \"Member Inquiry\""}
+{"t": 4.055, "ts": "2026-08-15T12:15:34Z", "event": "operator_action", "intervention_id": "iv-ef6f7745", "kind": "fill", "detail": "fill e10 = '13334'", "ok": true, "result": "filled [e10] textbox \"Member No. / Surname\""}
+{"t": 4.164, "ts": "2026-08-15T12:15:34Z", "event": "operator_action", "intervention_id": "iv-ef6f7745", "kind": "click", "detail": "click e11", "ok": true, "result": "clicked [e11] button \"Search\""}
+{"t": 4.369, "ts": "2026-08-15T12:15:34Z", "event": "control_returned", "intervention_id": "iv-ef6f7745", "state": "resolved", "waited_s": 1.4, "operator_actions": 7, "note": "Session had expired (SEC-408). Signed back on as j.okafor, re-ran the member inquiry for 13334, and returned the screen to the search results. Safe to continue."}
+{"t": 4.369, "ts": "2026-08-15T12:15:34Z", "event": "operator_action_recorded", "kind": "snapshot", "detail": "snapshot", "ok": true}
+{"t": 4.369, "ts": "2026-08-15T12:15:34Z", "event": "operator_action_recorded", "kind": "fill", "detail": "fill e10 = 'svc.agent'", "ok": true}
+{"t": 4.37, "ts": "2026-08-15T12:15:34Z", "event": "operator_action_recorded", "kind": "fill", "detail": "fill e11 = '\u00absecret\u00bb'", "ok": true}
+{"t": 4.37, "ts": "2026-08-15T12:15:34Z", "event": "operator_action_recorded", "kind": "click", "detail": "click e12", "ok": true}
+{"t": 4.37, "ts": "2026-08-15T12:15:34Z", "event": "operator_action_recorded", "kind": "click", "detail": "click e1", "ok": true}
+{"t": 4.37, "ts": "2026-08-15T12:15:34Z", "event": "operator_action_recorded", "kind": "fill", "detail": "fill e10 = '13334'", "ok": true}
+{"t": 4.37, "ts": "2026-08-15T12:15:34Z", "event": "operator_action_recorded", "kind": "click", "detail": "click e11", "ok": true}
+{"t": 4.37, "ts": "2026-08-15T12:15:34Z", "event": "replay_resumed_after_handoff", "step_id": "s06_click", "note": "Session had expired (SEC-408). Signed back on as j.okafor, re-ran the member inquiry for 13334, and returned the screen to the search results. Safe to continue."}
+{"t": 4.497, "ts": "2026-08-15T12:15:34Z", "event": "step", "step_id": "s06_click", "action": "click", "status": "escalated", "detail": "clicked [e11] button \"Search\"", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 1801, "recoveries": ["SESSION_TIMEOUT:retry_step#1", "SESSION_TIMEOUT:retry_step#2"]}
+{"t": 4.563, "ts": "2026-08-15T12:15:35Z", "event": "resynchronised", "from_step": "s06_click", "to_step": "s06_click"}
+{"t": 4.685, "ts": "2026-08-15T12:15:35Z", "event": "step", "step_id": "s06_click", "action": "click", "status": "ok", "detail": "clicked [e11] button \"Search\"", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 120, "recoveries": []}
+{"t": 4.841, "ts": "2026-08-15T12:15:35Z", "event": "output_captured", "name": "share_savings_balance", "via": "row_cell(anchor='Share Savings', cell=2)"}
+{"t": 4.841, "ts": "2026-08-15T12:15:35Z", "event": "output_captured", "name": "share_savings_account", "via": "row_cell(anchor='Share Savings', cell=0)"}
+{"t": 4.842, "ts": "2026-08-15T12:15:35Z", "event": "output_captured", "name": "member_name", "via": "row_cell(anchor='Name', cell=1)"}
+{"t": 4.842, "ts": "2026-08-15T12:15:35Z", "event": "output_captured", "name": "member_status", "via": "row_cell(anchor='Status', cell=1)"}
+{"t": 4.842, "ts": "2026-08-15T12:15:35Z", "event": "step", "step_id": "s07_click", "action": "click", "status": "ok", "detail": "clicked [e12] link \"Open\"", "locator_strategy": "role_name", "locator_rung": 0, "candidates": 1, "duration_ms": 156, "recoveries": []}
+{"t": 4.886, "ts": "2026-08-15T12:15:35Z", "event": "run_finished", "status": "success", "duration_s": 4.89, "outputs": {"share_savings_balance": 1199.21, "share_savings_account": "13334-01", "member_name": "Delacroix, Marcus", "member_status": "Active"}, "outcome": null, "error": null}

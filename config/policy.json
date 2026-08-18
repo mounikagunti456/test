@@ -1,0 +1,58 @@
+{
+  "allowed_origins": [
+    "http://127.0.0.1:8420",
+    "http://localhost:8420",
+    "http://127.0.0.1:8421",
+    "http://localhost:8421"
+  ],
+  "allowed_path_prefixes": [
+    "/login",
+    "/console",
+    "/nav",
+    "/workspace",
+    "/mbr"
+  ],
+  "denied_path_patterns": [
+    "^/_control",
+    "^/admin",
+    "/export",
+    "/download"
+  ],
+  "allowed_actions": [
+    "navigate",
+    "click",
+    "fill",
+    "select",
+    "press",
+    "read",
+    "wait_for",
+    "handle_dialog"
+  ],
+  "irreversible_markers": [
+    "post sub-account",
+    "cannot be undone",
+    "commit",
+    "transfer funds",
+    "close account",
+    "delete"
+  ],
+  "allow_irreversible_in_discovery": false,
+  "secret_field_patterns": [
+    "password",
+    "passcode",
+    "\\bpin\\b",
+    "secret",
+    "token",
+    "ssn",
+    "social security",
+    "tax id"
+  ],
+  "redaction_patterns": {
+    "\\b\\d{3}-\\d{2}-\\d{4}\\b": "\u00abssn-redacted\u00bb",
+    "\\b(?:\\d[ -]?){13,19}\\b": "\u00abpan-redacted\u00bb",
+    "(?i)(password|passcode|token|secret)\\s*[:=]\\s*\\S+": "\\1=\u00abredacted\u00bb",
+    "(?i)\\bBearer\\s+[A-Za-z0-9._\\-]+": "Bearer \u00abredacted\u00bb"
+  },
+  "max_steps": 40,
+  "max_runtime_s": 900
+}

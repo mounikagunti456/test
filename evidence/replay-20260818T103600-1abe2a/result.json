@@ -1,0 +1,96 @@
+{
+  "status": "success",
+  "capability_id": "member.read_share_savings_balance",
+  "version": 3,
+  "run_id": "replay-20260818T103600-1abe2a",
+  "outputs": {
+    "share_savings_balance": 14808.58,
+    "share_savings_account": "12223-01",
+    "member_name": "Rangan, Priya",
+    "member_status": "Active"
+  },
+  "outcome": null,
+  "error": null,
+  "steps": [
+    {
+      "step_id": "s01_fill",
+      "action": "fill",
+      "status": "ok",
+      "detail": "filled Operator ID field",
+      "locator_strategy": "role_name",
+      "locator_rung": 0,
+      "candidates": 1,
+      "duration_ms": 45,
+      "recoveries": []
+    },
+    {
+      "step_id": "s02_fill",
+      "action": "fill",
+      "status": "ok",
+      "detail": "filled Password field",
+      "locator_strategy": "role_name",
+      "locator_rung": 0,
+      "candidates": 1,
+      "duration_ms": 59,
+      "recoveries": []
+    },
+    {
+      "step_id": "s03_click",
+      "action": "click",
+      "status": "ok",
+      "detail": "clicked [e3] button \"Sign On\"",
+      "locator_strategy": "role_name",
+      "locator_rung": 0,
+      "candidates": 1,
+      "duration_ms": 67,
+      "recoveries": []
+    },
+    {
+      "step_id": "s04_click",
+      "action": "click",
+      "status": "ok",
+      "detail": "clicked [e1] link \"Members\"",
+      "locator_strategy": "role_name",
+      "locator_rung": 0,
+      "candidates": 1,
+      "duration_ms": 90,
+      "recoveries": []
+    },
+    {
+      "step_id": "s05_fill",
+      "action": "fill",
+      "status": "ok",
+      "detail": "filled Member number search field",
+      "locator_strategy": "role_name",
+      "locator_rung": 0,
+      "candidates": 1,
+      "duration_ms": 42,
+      "recoveries": []
+    },
+    {
+      "step_id": "s06_click",
+      "action": "click",
+      "status": "ok",
+      "detail": "clicked [e11] button \"Find\"",
+      "locator_strategy": "role_name",
+      "locator_rung": 0,
+      "candidates": 1,
+      "duration_ms": 66,
+      "recoveries": []
+    },
+    {
+      "step_id": "s07_click",
+      "action": "click",
+      "status": "ok",
+      "detail": "clicked [e12] link \"View\"",
+      "locator_strategy": "role_name",
+      "locator_rung": 0,
+      "candidates": 1,
+      "duration_ms": 83,
+      "recoveries": []
+    }
+  ],
+  "drift": [],
+  "duration_ms": 565,
+  "evidence_dir": "evidence/replay-20260818T103600-1abe2a"
+}

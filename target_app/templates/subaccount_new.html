@@ -1,0 +1,36 @@
+<HTML><BODY BGCOLOR="#FFFFFF">
+<TABLE WIDTH="100%" BGCOLOR="#000080" CELLPADDING="4"><TR><TD>
+<FONT COLOR="#FFFFFF" FACE="Arial" SIZE="2"><B>Open Sub-Account</B></FONT></TD></TR></TABLE>
+<BR>
+<FONT FACE="Arial" SIZE="2">Member <B>{{ m.member_id }}</B> &#183; {{ m.name }}</FONT>
+<BR><BR>
+{% if error %}
+<TABLE WIDTH="94%" BGCOLOR="#ffe0e0" BORDER="1" CELLPADDING="6"><TR><TD>
+<FONT FACE="Arial" SIZE="2" COLOR="#a00000"><B>{{ error }}</B></FONT>
+</TD></TR></TABLE><BR>
+{% endif %}
+<FORM METHOD="POST" ACTION="/mbr/subacct/new?m={{ m.member_id }}">
+<TABLE BORDER="0" CELLPADDING="5">
+<TR>
+ <TD><FONT FACE="Arial" SIZE="2">Product Type</FONT></TD>
+ <TD><SELECT NAME="prod">
+      <OPTION VALUE="">-- select --</OPTION>
+      <OPTION VALUE="Share Savings">Share Savings</OPTION>
+      <OPTION VALUE="Holiday Club">Holiday Club</OPTION>
+      <OPTION VALUE="Money Market">Money Market</OPTION>
+     </SELECT></TD>
+</TR>
+<TR>
+ <TD><FONT FACE="Arial" SIZE="2">Account Nickname</FONT></TD>
+ <TD><INPUT TYPE="TEXT" NAME="nick" SIZE="28"></TD>
+</TR>
+<TR>
+ <TD><FONT FACE="Arial" SIZE="2">Opening Deposit (USD)</FONT></TD>
+ <TD><INPUT TYPE="TEXT" NAME="dep" SIZE="12"> <FONT FACE="Arial" SIZE="1"
+     COLOR="#606060">minimum $25.00</FONT></TD>
+</TR>
+<TR><TD></TD><TD><INPUT TYPE="SUBMIT" VALUE="Continue"></TD></TR>
+</TABLE>
+</FORM>
+<FONT FACE="Arial" SIZE="2"><A HREF="/mbr/view?m={{ m.member_id }}">Cancel</A></FONT>
+</BODY></HTML>
